@@ -96,6 +96,10 @@ func Build(m *method.Method, called string) (*Touch, error) {
 		name := "plain"
 		if symbol != Plain && symbol != 'P' {
 			call := m.Call(symbol)
+			if call == nil {
+				return nil, fmt.Errorf("%s has no call %c; the calls it carries are %s",
+					m.Name, symbol, m.CallSymbols())
+			}
 			change = call.Change
 			name = call.Name
 		}
